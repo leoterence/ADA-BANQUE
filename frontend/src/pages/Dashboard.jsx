@@ -18,7 +18,9 @@ import { mockData, mockBanques } from '../data/mockData';
 const Dashboard = () => {
   const { comptes, transactions, clients } = mockData;
 
-  // Calculs des statistiques
+  // Calculs des statistiques globales (Super Admin)
+  const totalBanques = mockBanques.length;
+  const banquesActives = mockBanques.filter(b => b.status === 'ACTIVE').length;
   const totalSolde = comptes.reduce((sum, compte) => sum + compte.solde, 0);
   const totalClients = clients.length;
   const totalComptes = comptes.length;
