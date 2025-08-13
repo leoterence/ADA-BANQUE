@@ -1,3 +1,101 @@
+export const mockBanques = [
+  {
+    id: 1,
+    nom: "Banque Centrale de France",
+    code: "BCF001",
+    type: "Banque Centrale",
+    status: "ACTIVE",
+    adresse: "123 Avenue des Champs-Élysées",
+    ville: "Paris",
+    region: "Île-de-France",
+    codePostal: "75008",
+    telephone: "01 42 86 87 88",
+    email: "contact@bcf.fr",
+    directeur: "Marie Dubois",
+    dateCreation: "1995-03-15",
+    nombreClients: 12500,
+    nombreComptes: 18750,
+    actifsTotaux: 2500000000,
+    succursales: 45
+  },
+  {
+    id: 2,
+    nom: "Crédit Agricole Bretagne",
+    code: "CAB002", 
+    type: "Banque Régionale",
+    status: "ACTIVE",
+    adresse: "456 Rue de la République",
+    ville: "Rennes",
+    region: "Bretagne",
+    codePostal: "35000",
+    telephone: "02 99 78 56 34",
+    email: "bretagne@credit-agricole.fr",
+    directeur: "Jean Moreau",
+    dateCreation: "1988-07-22",
+    nombreClients: 8200,
+    nombreComptes: 11800,
+    actifsTotaux: 1200000000,
+    succursales: 28
+  },
+  {
+    id: 3,
+    nom: "BNP Paribas Lyon",
+    code: "BNP003",
+    type: "Banque d'Affaires",
+    status: "ACTIVE", 
+    adresse: "789 Place Bellecour",
+    ville: "Lyon",
+    region: "Auvergne-Rhône-Alpes",
+    codePostal: "69002",
+    telephone: "04 78 65 43 21",
+    email: "lyon@bnpparibas.fr",
+    directeur: "Sophie Laurent",
+    dateCreation: "1992-11-08",
+    nombreClients: 15600,
+    nombreComptes: 22400,
+    actifsTotaux: 3200000000,
+    succursales: 52
+  },
+  {
+    id: 4,
+    nom: "Société Générale Marseille",
+    code: "SGM004",
+    type: "Banque Commerciale",
+    status: "SUSPENDUE",
+    adresse: "321 Avenue du Prado",
+    ville: "Marseille", 
+    region: "Provence-Alpes-Côte d'Azur",
+    codePostal: "13008",
+    telephone: "04 91 52 73 84",
+    email: "marseille@socgen.fr",
+    directeur: "Pierre Bernard",
+    dateCreation: "1985-05-12",
+    nombreClients: 6800,
+    nombreComptes: 9200,
+    actifsTotaux: 850000000,
+    succursales: 19
+  },
+  {
+    id: 5,
+    nom: "CIC Bordeaux Aquitaine",
+    code: "CIC005",
+    type: "Banque Mutualiste",
+    status: "ACTIVE",
+    adresse: "654 Cours de l'Intendance",
+    ville: "Bordeaux",
+    region: "Nouvelle-Aquitaine", 
+    codePostal: "33000",
+    telephone: "05 56 44 33 22",
+    email: "bordeaux@cic.fr",
+    directeur: "Antoine Durand",
+    dateCreation: "1990-09-03",
+    nombreClients: 9500,
+    nombreComptes: 14200,
+    actifsTotaux: 1800000000,
+    succursales: 33
+  }
+];
+
 export const mockData = {
   clients: [
     {
@@ -8,7 +106,8 @@ export const mockData = {
       telephone: "0123456789",
       adresse: "123 Rue de la Paix, 75001 Paris",
       dateCreation: "2023-01-15",
-      status: "ACTIF"
+      status: "ACTIF",
+      banqueId: 1
     },
     {
       id: 2,
@@ -18,7 +117,8 @@ export const mockData = {
       telephone: "0987654321",
       adresse: "456 Avenue des Champs, 69001 Lyon",
       dateCreation: "2023-02-20",
-      status: "ACTIF"
+      status: "ACTIF",
+      banqueId: 3
     },
     {
       id: 3,
@@ -28,7 +128,8 @@ export const mockData = {
       telephone: "0147258369",
       adresse: "789 Boulevard Saint-Michel, 13001 Marseille",
       dateCreation: "2023-03-10",
-      status: "ACTIF"
+      status: "ACTIF",
+      banqueId: 4
     },
     {
       id: 4,
@@ -38,7 +139,8 @@ export const mockData = {
       telephone: "0369147258",
       adresse: "321 Rue Victor Hugo, 33000 Bordeaux",
       dateCreation: "2023-04-05",
-      status: "INACTIF"
+      status: "INACTIF",
+      banqueId: 5
     },
     {
       id: 5,
@@ -46,9 +148,10 @@ export const mockData = {
       prenom: "Antoine",
       email: "antoine.moreau@email.com",
       telephone: "0258147369",
-      adresse: "654 Place de la République, 59000 Lille",
+      adresse: "654 Place de la République, 35000 Rennes",
       dateCreation: "2023-05-12",
-      status: "ACTIF"
+      status: "ACTIF",
+      banqueId: 2
     }
   ],
 
@@ -60,6 +163,7 @@ export const mockData = {
       type: "COURANT",
       solde: 2500.75,
       clientId: 1,
+      banqueId: 1,
       dateCreation: "2023-01-15",
       status: "ACTIF",
       decouvertAutorise: 500
@@ -71,6 +175,7 @@ export const mockData = {
       type: "EPARGNE",
       solde: 15000.00,
       clientId: 1,
+      banqueId: 1,
       dateCreation: "2023-01-20",
       status: "ACTIF",
       tauxInteret: 3.0
@@ -82,6 +187,7 @@ export const mockData = {
       type: "ENTREPRISE",
       solde: 45000.25,
       clientId: 2,
+      banqueId: 3,
       dateCreation: "2023-02-20",
       status: "ACTIF",
       decouvertAutorise: 10000
@@ -93,6 +199,7 @@ export const mockData = {
       type: "COURANT",
       solde: 1200.50,
       clientId: 3,
+      banqueId: 4,
       dateCreation: "2023-03-10",
       status: "ACTIF",
       decouvertAutorise: 300
@@ -104,6 +211,7 @@ export const mockData = {
       type: "EPARGNE",
       solde: 8500.00,
       clientId: 4,
+      banqueId: 5,
       dateCreation: "2023-04-05",
       status: "SUSPENDU",
       tauxInteret: 2.5
@@ -115,6 +223,7 @@ export const mockData = {
       type: "ENTREPRISE",
       solde: 75000.80,
       clientId: 5,
+      banqueId: 2,
       dateCreation: "2023-05-12",
       status: "ACTIF",
       decouvertAutorise: 15000
@@ -125,6 +234,7 @@ export const mockData = {
     {
       id: 1,
       compteId: 1,
+      banqueId: 1,
       type: "DEPOT",
       montant: 500.00,
       description: "Virement salaire",
@@ -135,6 +245,7 @@ export const mockData = {
     {
       id: 2,
       compteId: 1,
+      banqueId: 1,
       type: "RETRAIT",
       montant: 150.00,
       description: "Retrait DAB",
@@ -145,6 +256,7 @@ export const mockData = {
     {
       id: 3,
       compteId: 2,
+      banqueId: 1,
       type: "DEPOT",
       montant: 1000.00,
       description: "Épargne mensuelle",
@@ -155,6 +267,7 @@ export const mockData = {
     {
       id: 4,
       compteId: 3,
+      banqueId: 3,
       type: "DEPOT",
       montant: 5000.00,
       description: "Paiement client",
@@ -165,6 +278,7 @@ export const mockData = {
     {
       id: 5,
       compteId: 4,
+      banqueId: 4,
       type: "RETRAIT",
       montant: 80.00,
       description: "Courses alimentaires",
@@ -175,6 +289,7 @@ export const mockData = {
     {
       id: 6,
       compteId: 1,
+      banqueId: 1,
       type: "RETRAIT",
       montant: 200.00,
       description: "Facture électricité",
@@ -185,6 +300,7 @@ export const mockData = {
     {
       id: 7,
       compteId: 6,
+      banqueId: 2,
       type: "DEPOT",
       montant: 12000.00,
       description: "Contrat service",
@@ -195,6 +311,7 @@ export const mockData = {
     {
       id: 8,
       compteId: 2,
+      banqueId: 1,
       type: "DEPOT",
       montant: 300.00,
       description: "Intérêts",
@@ -205,6 +322,7 @@ export const mockData = {
     {
       id: 9,
       compteId: 3,
+      banqueId: 3,
       type: "RETRAIT",
       montant: 2500.00,
       description: "Achat équipement",
@@ -215,6 +333,7 @@ export const mockData = {
     {
       id: 10,
       compteId: 4,
+      banqueId: 4,
       type: "DEPOT",
       montant: 1500.00,
       description: "Remboursement",
