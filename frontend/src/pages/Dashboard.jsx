@@ -13,7 +13,7 @@ import {
   Plus,
   Activity
 } from 'lucide-react';
-import { mockData } from '../data/mockData';
+import { mockData, mockBanques } from '../data/mockData';
 
 const Dashboard = () => {
   const { comptes, transactions, clients } = mockData;
