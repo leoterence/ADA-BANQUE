@@ -2,23 +2,33 @@ import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from './components/ui/toaster';
 import Header from './components/layout/Header';
-import HomePage from './pages/HomePage';
-import ExercisePage from './pages/ExercisePage';
-import SolutionsPage from './pages/SolutionsPage';
+import Sidebar from './components/layout/Sidebar';
+import Dashboard from './pages/Dashboard';
+import ComptesPage from './pages/ComptesPage';
+import TransactionsPage from './pages/TransactionsPage';
+import ClientsPage from './pages/ClientsPage';
+import CompteDetails from './pages/CompteDetails';
 import './App.css';
 
 function App() {
   return (
     <div className="App min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       <BrowserRouter>
-        <Header />
-        <main className="container mx-auto px-4 py-8">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/exercise/:id" element={<ExercisePage />} />
-            <Route path="/solutions" element={<SolutionsPage />} />
-          </Routes>
-        </main>
+        <div className="flex h-screen">
+          <Sidebar />
+          <div className="flex-1 flex flex-col overflow-hidden">
+            <Header />
+            <main className="flex-1 overflow-y-auto p-6">
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/comptes" element={<ComptesPage />} />
+                <Route path="/comptes/:id" element={<CompteDetails />} />
+                <Route path="/transactions" element={<TransactionsPage />} />
+                <Route path="/clients" element={<ClientsPage />} />
+              </Routes>
+            </main>
+          </div>
+        </div>
         <Toaster />
       </BrowserRouter>
     </div>
